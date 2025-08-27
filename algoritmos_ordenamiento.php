@@ -50,7 +50,26 @@
     $resultado = mergeSort($palabras);
     print("<b>Ejercicio 2: Problema de Ordenar Lista de Palabras con Merge Sort</b><br>");
     print("Lista desordenada: ".implode(", ", $palabras )."<br>");
-    print("Lista ordenada: ".implode(", ", $resultado));
+    print("Lista ordenada: ".implode(", ", $resultado)."<br><br>");
 
+    //Script que ordene una lista de nombres en orden alfabético utilizando el algoritmo Insertion Sort
+    function insertionSort($array) {
+        $n = count($array);
+        for ($i = 1; $i < $n; $i++) {
+            $key = $array[$i];
+            $j = $i - 1;
+            while ($j >= 0 && $array[$j] > $key) {
+                $array[$j + 1] = $array[$j];
+                $j--;
+            }
+            $array[$j + 1] = $key;
+        }
+        return $array;
+    }
 
+    $nombres = ["Juan", "Ana", "Pedro", "Maria"];
+    $resultado = insertionSort($nombres);
+    print("<b>Ejercicio 3: Problema de Ordenar Lista de Nombres con Insertion Sort</b><br>");
+    print("Lista desordenada: ".implode(", ", $nombres )."<br>");
+    print("Lista ordenada: ".implode(", ", $resultado)."<br><br>");
 ?>
